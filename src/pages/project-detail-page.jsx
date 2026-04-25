@@ -246,94 +246,100 @@ export default function ProjectDetailPage() {
         </RevealBlock>
 
         {/* ── Full description ──────────────────────────── */}
-        <RevealBlock>
-          <div className="mb-14">
-            <span className="block font-mono tracking-[0.3em] uppercase text-text-secondary mb-6"
-              style={{ fontSize: '0.65rem' }}>
-              Overview
-            </span>
-            <p className="text-text-secondary leading-relaxed"
-              style={{ fontSize: 'clamp(1rem, 1.5vw, 1.125rem)', lineHeight: 1.85 }}>
-              {fullDescription}
-            </p>
-          </div>
-        </RevealBlock>
+        {fullDescription && (
+          <RevealBlock>
+            <div className="mb-14">
+              <span className="block font-mono tracking-[0.3em] uppercase text-text-secondary mb-6"
+                style={{ fontSize: '0.65rem' }}>
+                Overview
+              </span>
+              <p className="text-text-secondary leading-relaxed"
+                style={{ fontSize: 'clamp(1rem, 1.5vw, 1.125rem)', lineHeight: 1.85 }}>
+                {fullDescription}
+              </p>
+            </div>
+          </RevealBlock>
+        )}
 
         {/* ── Features list ─────────────────────────────── */}
-        <RevealBlock>
-          <div className="mb-16">
-            <span className="block font-mono tracking-[0.3em] uppercase text-text-secondary mb-6"
-              style={{ fontSize: '0.65rem' }}>
-              Key Features
-            </span>
-            <ul className="space-y-4" role="list">
-              {features.map((feature, i) => (
-                <li key={i} className="flex items-start gap-4">
-                  <span aria-hidden="true"
-                    className="flex-shrink-0 mt-2 w-1 h-1 rounded-full bg-accent-gold" />
-                  <span className="text-text-secondary leading-relaxed"
-                    style={{ fontSize: 'clamp(0.875rem, 1.25vw, 1rem)', lineHeight: 1.7 }}>
-                    {feature}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </RevealBlock>
+        {features?.length > 0 && (
+          <RevealBlock>
+            <div className="mb-16">
+              <span className="block font-mono tracking-[0.3em] uppercase text-text-secondary mb-6"
+                style={{ fontSize: '0.65rem' }}>
+                Key Features
+              </span>
+              <ul className="space-y-4" role="list">
+                {features.map((feature, i) => (
+                  <li key={i} className="flex items-start gap-4">
+                    <span aria-hidden="true"
+                      className="flex-shrink-0 mt-2 w-1 h-1 rounded-full bg-accent-gold" />
+                    <span className="text-text-secondary leading-relaxed"
+                      style={{ fontSize: 'clamp(0.875rem, 1.25vw, 1rem)', lineHeight: 1.7 }}>
+                      {feature}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </RevealBlock>
+        )}
 
         {/* ── CTA row ───────────────────────────────────── */}
-        <RevealBlock>
-          <div className="flex flex-wrap items-center gap-4 mb-0">
+        {(liveUrl || githubUrl) && (
+          <RevealBlock>
+            <div className="flex flex-wrap items-center gap-4 mb-0">
 
-            {liveUrl && (
-              <MagneticButton strength={0.35} maxDistance={90}>
-                <a
-                  href={liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View live demo of ${title}`}
-                  className={[
-                    'inline-flex items-center gap-3 px-7 py-3.5',
-                    'bg-accent-gold text-background',
-                    'font-mono tracking-widest uppercase',
-                    'hover:opacity-90 transition-opacity duration-200',
-                    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-gold',
-                    'rounded-sm',
-                  ].join(' ')}
-                  style={{ fontSize: '0.65rem' }}
-                >
-                  Live Demo
-                  <ExternalIcon />
-                </a>
-              </MagneticButton>
-            )}
+              {liveUrl && (
+                <MagneticButton strength={0.35} maxDistance={90}>
+                  <a
+                    href={liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View live demo of ${title}`}
+                    className={[
+                      'inline-flex items-center gap-3 px-7 py-3.5',
+                      'bg-accent-gold text-background',
+                      'font-mono tracking-widest uppercase',
+                      'hover:opacity-90 transition-opacity duration-200',
+                      'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-gold',
+                      'rounded-sm',
+                    ].join(' ')}
+                    style={{ fontSize: '0.65rem' }}
+                  >
+                    Live Demo
+                    <ExternalIcon />
+                  </a>
+                </MagneticButton>
+              )}
 
-            {githubUrl && (
-              <MagneticButton strength={0.35} maxDistance={90}>
-                <a
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View ${title} source on GitHub`}
-                  className={[
-                    'inline-flex items-center gap-3 px-7 py-3.5',
-                    'border border-border',
-                    'font-mono tracking-widest uppercase text-text-secondary',
-                    'hover:text-text-primary hover:border-text-primary',
-                    'transition-[color,border-color] duration-200',
-                    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-gold',
-                    'rounded-sm',
-                  ].join(' ')}
-                  style={{ fontSize: '0.65rem' }}
-                >
-                  <GitHubIcon />
-                  GitHub
-                </a>
-              </MagneticButton>
-            )}
+              {githubUrl && (
+                <MagneticButton strength={0.35} maxDistance={90}>
+                  <a
+                    href={githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${title} source on GitHub`}
+                    className={[
+                      'inline-flex items-center gap-3 px-7 py-3.5',
+                      'border border-border',
+                      'font-mono tracking-widest uppercase text-text-secondary',
+                      'hover:text-text-primary hover:border-text-primary',
+                      'transition-[color,border-color] duration-200',
+                      'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-gold',
+                      'rounded-sm',
+                    ].join(' ')}
+                    style={{ fontSize: '0.65rem' }}
+                  >
+                    <GitHubIcon />
+                    GitHub
+                  </a>
+                </MagneticButton>
+              )}
 
-          </div>
-        </RevealBlock>
+            </div>
+          </RevealBlock>
+        )}
 
         {/* ── Next project ──────────────────────────────── */}
         <NextProject current={id} />

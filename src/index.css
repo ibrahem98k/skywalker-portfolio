@@ -52,6 +52,16 @@ body {
   min-height: 100dvh;
 }
 
+/* ─── Vignette ───────────────────────────────────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+  pointer-events: none;
+  z-index: 9997;
+}
+
 /* ─── Grain Overlay ──────────────────────────────────────────────────────── */
 /* Fixed pseudo-element larger than viewport so the shift animation
    never exposes a bare edge. pointer-events: none keeps it non-blocking. */
