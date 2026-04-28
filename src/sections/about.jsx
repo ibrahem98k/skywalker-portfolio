@@ -1,7 +1,11 @@
+import { lazy, Suspense, useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { useSectionReveal } from '../hooks/use-section-reveal'
 import { PERSONAL_INFO, SKILLS } from '../data/constants'
+import { FEATURE_FLAGS } from '../config/feature-flags'
+
+const LightRays = lazy(() => import('../components/react-bits/LightRays'))
 
 const BIO_SENTENCES = PERSONAL_INFO.bio
   .split(/(?<=\.)\s+/)
@@ -23,6 +27,13 @@ export default function About() {
   const na       = !shouldAnimate
   const revealed = isRevealed
 
+  const [isDesktop, setIsDesktop] = useState(false)
+  useEffect(() => {
+    setIsDesktop(window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches)
+  }, [])
+
+  const showRays = FEATURE_FLAGS.webglPolish && !prefersReduced && isDesktop
+
   return (
     <section
       id="about"
@@ -30,7 +41,28 @@ export default function About() {
       aria-label="About Ibrahem Khalil"
       className="relative py-32 md:py-40 px-6 overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto">
+      {/* ── LightRays atmospheric background ── */}
+      {showRays && (
+        <Suspense fallback={null}>
+          <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+            <LightRays
+              raysOrigin="top-center"
+              raysColor="#b8a070"
+              raysSpeed={0.7}
+              lightSpread={0.65}
+              rayLength={1.2}
+              followMouse={true}
+              mouseInfluence={0.08}
+              noiseAmount={0.05}
+              distortion={0.02}
+              fadeDistance={0.85}
+              saturation={0.9}
+            />
+          </div>
+        </Suspense>
+      )}
+
+      <div className="relative z-10 max-w-5xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-12 md:gap-20">
 
           {/* ── Left column: label + accent line ── */}
